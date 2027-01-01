@@ -1,0 +1,22 @@
+[project]
+name = "drone-rescue"
+version = "0.1.0"
+description = "Multi-agent drone search-and-rescue simulation (Agentic AI course project)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "openai>=1.50",
+    "pydantic>=2.8",
+    "python-dotenv>=1.0",
+    "pygame>=2.6",
+    "openai-agents>=0.15",
+    "crewai[litellm]==1.15.51",
+    "mcp>=1.30,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+tracing = ["arize-phoenix-otel>=0.9", "openinference-instrumentation-openai>=0.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
